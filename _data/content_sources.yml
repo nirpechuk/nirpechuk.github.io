@@ -1,5 +1,5 @@
 # Provenance for personal content; this file is not rendered as a page.
-updated: 2026-12-16
+updated: 2026-12-17
 resume: User-provided Nir Pechuk Resume.pdf
 profile: User-provided GitHub bio and https://github.com/nirpechuk
 corrections:
@@ -17,6 +17,10 @@ publications:
     note: Use the current project-site title; arXiv metadata is awaiting an update.
     preview: Converted from the local gensimdemo/docs/media/hero-orbit.mp4.
     code: No public research-code repository found; the public gen_phri repository hosts the project website.
+  memoreval:
+    venue: https://iclr.cc/Conferences/2027
+    title_and_acceptance_rate: ICLR 2027 decision letter (roughly 24% of submissions accepted).
+    website: https://memoreval.github.io/
   residual_language_steering:
     title_and_authors: https://openreview.net/forum?id=ho5Q4NB9lg
     preview: Original robot photo from the deployment panel of the manuscript’s method diagram.

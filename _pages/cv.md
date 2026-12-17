@@ -35,6 +35,7 @@ Advised by [Prof. Zackory Erickson](https://zackory.com/).
 - Developing GenPHRI, a framework that generates physical human–robot interaction scenarios from text and transfers simulation-trained policies to real robots.
 - Proposed and implemented a residual imitation learning method that improved completion and efficiency on long-horizon human–robot interaction tasks by 50%.
 - Co-first author of [GenPHRI](https://rchi-lab.github.io/gen_phri/), accepted to the [22nd Annual ACM/IEEE International Conference on Human-Robot Interaction (HRI 2027)](https://humanrobotinteraction.org/2027/) · 24.8% full-paper acceptance rate.
+- Co-author of [MeMoREval](https://memoreval.github.io/), accepted to the [15th International Conference on Learning Representations (ICLR 2027)](https://iclr.cc/Conferences/2027) · 24% acceptance rate.
 
 ### Assistive Sensing Systems, Extentek
 
