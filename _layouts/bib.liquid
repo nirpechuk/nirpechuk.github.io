@@ -27,8 +27,8 @@
       {% endif %}
       {% if entry.preview %}
         <a
-          class="publication-preview{% if entry.preview == 'spill-o-not.png' or entry.preview == 'container-guidance-patent.png' %} publication-preview-contain{% endif %}"
-          href="{% if entry.website %}{{ entry.website }}{% else %}https://doi.org/{{ entry.doi }}{% endif %}"
+          class="publication-preview{% if entry.preview == 'spill-o-not.png' or entry.preview == 'container-guidance-patent.png' %} publication-preview-contain{% elsif entry.preview == 'residual-steering-robot.jpg' %} publication-preview-top{% endif %}"
+          href="{% if entry.blog %}{{ entry.blog }}{% elsif entry.website %}{{ entry.website }}{% elsif entry.url %}{{ entry.url }}{% else %}https://doi.org/{{ entry.doi }}{% endif %}"
         >
           {% if entry.preview_video %}
             <video
@@ -86,7 +86,7 @@
   <!-- Entry bib key -->
   <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
     <!-- Title -->
-    <div class="title">{{ entry.title }}</div>
+    <div class="title">{{ entry.title | replace_first: 'Optimist:', '<span class="optimist-name">Optimist</span>:' }}</div>
     {% if entry.summary %}
       <p class="publication-summary">{{ entry.summary }}</p>
     {% endif %}
@@ -180,14 +180,18 @@
     </div>
 
     {% if entry.annotation %}
-      <p class="author-note">* Equal contribution</p>
+      <p class="author-note">{{ entry.annotation }}</p>
     {% endif %}
 
     <!-- Journal/Book title and date -->
     {% assign proceedings = 'inproceedings,incollection' | split: ',' %}
+    {% assign publication_note = entry.note %}
     {% assign thesis = 'thesis,mastersthesis,phdthesis' | split: ',' %}
     {% if entry.type == 'article' %}
       {% capture entrytype %}<em>{{ entry.journal }}</em>{% endcapture %}
+    {% elsif proceedings contains entry.type and entry.note == 'Accepted' %}
+      {% capture entrytype %}Accepted to the <em>{{ entry.booktitle }}</em>{% endcapture %}
+      {% assign publication_note = null %}
     {% elsif proceedings contains entry.type %}
       {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% endcapture %}
     {% elsif thesis contains entry.type %}
@@ -203,13 +207,15 @@
     {% endif %}
     {% assign entryyear = '' %}
     {% if entry.year %}
-      {% capture entryyear %}{{ " " }}{{ entry.year }}{% endcapture %}
+      {% unless entry.booktitle contains entry.year %}
+        {% capture entryyear %}{{ " " }}{{ entry.year }}{% endcapture %}
+      {% endunless %}
     {% endif %}
     {% if entry.location %}
       {% capture entrytype %}{{ entrytype }}{{ ", " }}{{ entry.location }}{% endcapture %}
     {% endif -%}
     {% if entry.additional_info %}
-      {% capture entrytype %}{{ entrytype }}{{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' }}{% endcapture %}
+      {% capture entrytype %}{{ entrytype }} {{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' }}{% endcapture %}
     {% endif %}
     {% capture hook_exists %}{% file_exists _includes/hook/bib.liquid %}{% endcapture %}
     {% if hook_exists == 'true' %}
@@ -220,12 +226,15 @@
     <div class="periodical">
       {{ periodical | strip }}
     </div>
-    <div class="periodical">
-      {{ entry.note | strip }}
-    </div>
+    {% if publication_note %}
+      <div class="periodical">{{ publication_note | strip }}</div>
+    {% endif %}
 
     <!-- Links/Buttons -->
     <div class="links">
+      {% if entry.blog %}
+        <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" role="button">Blog</a>
+      {% endif %}
       {% if entry.award %}
         <a class="award btn btn-sm z-depth-0" role="button">
           {%- if entry.award_name %}{{ entry.award_name }}{% else %}Awarded{% endif -%}
@@ -239,6 +248,9 @@
       {% endif %}
       {% if entry.arxiv %}
         <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
+      {% endif %}
+      {% if entry.url contains 'https://openreview.net/forum?' %}
+        <a href="{{ entry.url }}" class="btn btn-sm z-depth-0" role="button">OpenReview</a>
       {% endif %}
       {% if entry.hal %}
         <a href="https://hal.science/{{ entry.hal }}" class="btn btn-sm z-depth-0" role="button">HAL</a>
@@ -272,11 +284,11 @@
       {% elsif entry.video %}
         <a href="{{ entry.video }}" class="btn btn-sm z-depth-0" role="button">Video</a>
       {% endif %}
-      {% if entry.blog %}
-        <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" role="button">Blog</a>
-      {% endif %}
       {% if entry.code %}
         <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button">GitHub</a>
+      {% endif %}
+      {% if entry.weights %}
+        <a href="{{ entry.weights }}" class="btn btn-sm z-depth-0" role="button">Model weights</a>
       {% endif %}
       {% if entry.poster %}
         {% if entry.poster contains '://' %}

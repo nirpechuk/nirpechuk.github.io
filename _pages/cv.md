@@ -23,7 +23,9 @@ GPA: 4.0/4.0 · Dean's List, High Honors
 ### AI & Reinforcement Learning (AIRe) Lab, CMU
 
 **Research · Current**<br>
-Recently joined the [AIRe Lab](https://cmu-aire.github.io/) under [Prof. Aviral Kumar](https://aviralkumar2907.github.io/).
+Advised by [Prof. Aviral Kumar](https://aviralkumar2907.github.io/) in the [AIRe Lab](https://cmu-aire.github.io/).
+
+- Co-first author of [<span class="optimist-name">Optimist</span>](https://maxsobolmark.com/optimist/), a fully open-source world-action-value model for zero-shot control of previously unseen robots.
 
 ### Robot Caregiving and Human Interaction (RCHI) Lab, CMU
 
@@ -32,7 +34,7 @@ Advised by [Prof. Zackory Erickson](https://zackory.com/).
 
 - Developing GenPHRI, a framework that generates physical human–robot interaction scenarios from text and transfers simulation-trained policies to real robots.
 - Proposed and implemented a residual imitation learning method that improved completion and efficiency on long-horizon human–robot interaction tasks by 50%.
-- Co-first author on [GenPHRI: Agentic Generative Simulation for Physical Human-Robot Interaction]({{ '/publications/' | relative_url }}).
+- Co-first author of [GenPHRI](https://rchi-lab.github.io/gen_phri/), accepted to the [22nd Annual ACM/IEEE International Conference on Human-Robot Interaction (HRI 2027)](https://humanrobotinteraction.org/2027/) · 24.8% full-paper acceptance rate.
 
 ### Assistive Sensing Systems, Extentek
 

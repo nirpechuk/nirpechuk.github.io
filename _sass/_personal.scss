@@ -91,6 +91,34 @@
   display: inline-block;
   margin: 0.5rem 0 1rem;
 }
+// Optimist's sunrise, tuned for inline text on each theme.
+.optimist-name {
+  font-weight: 700;
+  @media screen and (forced-colors: none) {
+    @supports (background-clip: text) {
+      --sunrise: linear-gradient(100deg, #145ac5 6%, #6942bd 30%, #b72e64 54%, #b4440b 76%, #916000 96%);
+      html[data-theme="dark"] & {
+        --sunrise: linear-gradient(100deg, #69a7ff 6%, #b096ff 30%, #ff88a9 54%, #ff995e 76%, #ffc044 96%);
+      }
+      position: relative;
+      isolation: isolate;
+      background: var(--sunrise);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0.25em 0;
+        z-index: -1;
+        background: var(--sunrise);
+        filter: blur(0.35em);
+        opacity: 0.16;
+        pointer-events: none;
+      }
+    }
+  }
+}
 .publications ol.bibliography li {
   margin-bottom: 2rem;
 }
@@ -106,6 +134,9 @@
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 5px;
+}
+.publications .publication-preview-top img {
+  object-position: center 10%;
 }
 .publications .publication-summary {
   font-size: 0.95rem;
